@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão Financeira Pessoal</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="container">
+                <div class="flex items-center justify-between">
+                    <h1 class="app-title">💰 Gestão Financeira</h1>
+                    <nav class="nav-tabs">
+                        <button class="nav-tab active" data-tab="dashboard">Dashboard</button>
+                        <button class="nav-tab" data-tab="transacoes">Transações</button>
+                        <button class="nav-tab" data-tab="relatorios">Relatórios</button>
+                        <button class="nav-tab" data-tab="configuracoes">Configurações</button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="app-main">
+            <div class="container">
+                <!-- Dashboard Section -->
+                <section id="dashboard" class="tab-content active">
+                    <div class="dashboard-header">
+                        <h2>Dashboard Financeiro</h2>
+                        <p class="text-secondary">Visão geral das suas finanças</p>
+                    </div>
+
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card kpi-receitas">
+                            <div class="kpi-header">
+                                <span class="kpi-icon">💰</span>
+                                <span class="kpi-label">Receitas</span>
+                            </div>
+                            <div class="kpi-value" id="total-receitas">R$ 0,00</div>
+                        </div>
+                        <div class="kpi-card kpi-despesas">
+                            <div class="kpi-header">
+                                <span class="kpi-icon">💸</span>
+                                <span class="kpi-label">Despesas</span>
+                            </div>
+                            <div class="kpi-value" id="total-despesas">R$ 0,00</div>
+                        </div>
+                        <div class="kpi-card kpi-saldo">
+                            <div class="kpi-header">
+                                <span class="kpi-icon">📊</span>
+                                <span class="kpi-label">Saldo</span>
+                            </div>
+                            <div class="kpi-value" id="saldo-atual">R$ 0,00</div>
+                        </div>
+                    </div>
+
+                    <!-- Metodologia 50-30-20 -->
+                    <div class="metodologia-section">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Metodologia 50-30-20</h3>
+                                <div class="metodologia-bars">
+                                    <div class="metodologia-bar">
+                                        <div class="metodologia-label">Gastos Essenciais (50%)</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill essenciais" id="progress-essenciais"></div>
+                                        </div>
+                                        <span class="metodologia-value" id="valor-essenciais">R$ 0,00</span>
+                                    </div>
+                                    <div class="metodologia-bar">
+                                        <div class="metodologia-label">Desejos (30%)</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill desejos" id="progress-desejos"></div>
+                                        </div>
+                                        <span class="metodologia-value" id="valor-desejos">R$ 0,00</span>
+                                    </div>
+                                    <div class="metodologia-bar">
+                                        <div class="metodologia-label">Poupança/Investimentos (20%)</div>
+                                        <div class="progress-bar">
+                                            <div class="progress-fill poupanca" id="progress-poupanca"></div>
+                                        </div>
+                                        <span class="metodologia-value" id="valor-poupanca">R$ 0,00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="charts-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Distribuição por Categoria</h3>
+                                <div class="chart-container">
+                                    <canvas id="chart-categorias"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Evolução Mensal</h3>
+                                <div class="chart-container">
+                                    <canvas id="chart-evolucao"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Transações Section -->
+                <section id="transacoes" class="tab-content">
+                    <div class="transacoes-header">
+                        <h2>Gerenciar Transações</h2>
+                        <button class="btn btn--primary" id="btn-nova-transacao">+ Nova Transação</button>
+                    </div>
+
+                    <!-- Formulário de Transação -->
+                    <div class="card form-card" id="form-card" style="display: none;">
+                        <div class="card__body">
+                            <h3 id="form-title">Nova Transação</h3>
+                            <form id="form-transacao">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label class="form-label">Data</label>
+                                        <input type="date" class="form-control" id="input-data" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Tipo</label>
+                                        <select class="form-control" id="input-tipo" required>
+                                            <option value="">Selecione</option>
+                                            <option value="Receita">Receita</option>
+                                            <option value="Despesa">Despesa</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Categoria</label>
+                                        <select class="form-control" id="input-categoria" required>
+                                            <option value="">Selecione</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Subcategoria</label>
+                                        <select class="form-control" id="input-subcategoria" required>
+                                            <option value="">Selecione</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Valor (R$)</label>
+                                        <input type="number" step="0.01" class="form-control" id="input-valor" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label class="form-label">Meio de Pagamento</label>
+                                        <select class="form-control" id="input-meio-pagamento" required>
+                                            <option value="">Selecione</option>
+                                            <option value="Conta Corrente">Conta Corrente</option>
+                                            <option value="Cartão Crédito">Cartão Crédito</option>
+                                            <option value="Cartão Débito">Cartão Débito</option>
+                                            <option value="Débito Automático">Débito Automático</option>
+                                            <option value="Dinheiro">Dinheiro</option>
+                                            <option value="PIX">PIX</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Descrição</label>
+                                    <input type="text" class="form-control" id="input-descricao" required>
+                                </div>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn--secondary" id="btn-cancelar">Cancelar</button>
+                                    <button type="submit" class="btn btn--primary">Salvar</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Filtros</h3>
+                            <div class="filters-grid">
+                                <div class="form-group">
+                                    <label class="form-label">Período</label>
+                                    <select class="form-control" id="filtro-periodo">
+                                        <option value="todos">Todos</option>
+                                        <option value="mes-atual">Mês Atual</option>
+                                        <option value="30-dias">Últimos 30 dias</option>
+                                        <option value="90-dias">Últimos 90 dias</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Tipo</label>
+                                    <select class="form-control" id="filtro-tipo">
+                                        <option value="">Todos</option>
+                                        <option value="Receita">Receitas</option>
+                                        <option value="Despesa">Despesas</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Categoria</label>
+                                    <select class="form-control" id="filtro-categoria">
+                                        <option value="">Todas</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lista de Transações -->
+                    <div class="card">
+                        <div class="card__body">
+                            <h3>Transações</h3>
+                            <div class="table-container">
+                                <table class="transacoes-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Data</th>
+                                            <th>Tipo</th>
+                                            <th>Categoria</th>
+                                            <th>Descrição</th>
+                                            <th>Valor</th>
+                                            <th>Ações</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabela-transacoes">
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="pagination" id="pagination"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Relatórios Section -->
+                <section id="relatorios" class="tab-content">
+                    <h2>Relatórios</h2>
+                    
+                    <div class="relatorios-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Top 5 Maiores Gastos</h3>
+                                <div id="top-gastos"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Top 5 Maiores Receitas</h3>
+                                <div id="top-receitas"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Percentual por Categoria</h3>
+                                <div id="percentual-categorias"></div>
+                            </div>
+                        </div>
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Comparativo Mensal</h3>
+                                <div class="chart-container">
+                                    <canvas id="chart-comparativo"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Configurações Section -->
+                <section id="configuracoes" class="tab-content">
+                    <h2>Configurações</h2>
+                    
+                    <div class="config-grid">
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Renda Mensal</h3>
+                                <div class="form-group">
+                                    <label class="form-label">Renda Mensal (R$)</label>
+                                    <input type="number" step="0.01" class="form-control" id="config-renda" value="5000">
+                                </div>
+                                <button class="btn btn--primary" id="btn-salvar-renda">Salvar</button>
+                            </div>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card__body">
+                                <h3>Alertas de Gastos</h3>
+                                <div class="form-group">
+                                    <label class="form-label">
+                                        <input type="checkbox" id="alerta-50-30-20"> 
+                                        Alertar quando ultrapassar limites 50-30-20
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Limite de gastos mensais (R$)</label>
+                                    <input type="number" step="0.01" class="form-control" id="limite-gastos" value="4000">
+                                </div>
+                                <button class="btn btn--primary" id="btn-salvar-alertas">Salvar</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
