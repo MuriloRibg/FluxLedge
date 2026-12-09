@@ -8,17 +8,19 @@ Portuquês.
 
 ## Oque ele é: 
 
-Projeto pessoal, com foco nos gastos e adições de valor líquido pessoal. Não foca em juros ou investimos. Unifica o saldo de todas as contas para melhor visualização, mais também possibilitando a visualização separadamente de cada conta com o seu histórico.
+Site para gestão de gastos e depesas, unificando o saldo total do usuário em somente uma conta. Não foca em juros ou investimos. Serve de apoio a visualizar melhor o gastos mensais e anuais, mais também possibilitando análisar separadamente por conta junto de seu histórico.
 
-Requisitos funcionais: 
-- Mostrar o saldo total da conta com base em todas contas.
-- Subtrair do saldo qualquer gasto realizado.
-- Adição no saldo caso seja feito algum depódito ou recebimento monetário realizando o monitoramento das transações.
+Requisitos do sistema: 
+- Mostrar o saldo total da conta com base em todas contas. Com isso, se o usuário tem 3 contas em bancos diferentes, ele vai poder visualizar em soemnte um lugar o seu valor liquido total e o seus gastos.
+- Subtrair do saldo quaisquer gastos realizado em idependente da conta.
+- Adição no saldo caso seja feito algum depósito ou recebimento monetário realizando o monitoramento das transações.
 - Visualização on-time.
 - Ter relatórios sobre as despesas e rendas.
 - Visualização mensal e anual do gastros.
+- Levendo em conta a cotação atual do dolar ou euro.
+- 
 
-Requisitos não funcionais 
+O que ele não faz: 
 - Ao realizar uma compra não programada, avisar o dono da conta que o valor está fora da despreza.
 - Será somente um aplicativo de visualização, não será possível realizar alterações no valor da conta.
 
@@ -29,5 +31,7 @@ Desenho do banco de dados:
 - perfil
 - acessos
 - Cliente
+- Empresa
 - Conta
-- 
+- Categoria
+- Subcategoria
